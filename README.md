@@ -948,3 +948,7 @@ The active work is `integer-transformer-proof-v1`:
 - promote only if it wins Q15 probability error without increasing mistakes,
 - keep literary and Solomon work isolated as experiment suites that nominate
   candidate improvements rather than redefine success.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
