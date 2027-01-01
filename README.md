@@ -1,9 +1,28 @@
-# NSRL — Deterministic Integer Transformer Research
+# NSRL
 
-NSRL is a pure-Rust integer-only training stack for deterministic CPU and WASM
-models. The active promotion milestone is an executable substrate proof: one
-NSRL-born transformer must beat retrieval, byte n-gram, and independently
-produced floating-point reference baselines on a frozen next-token task.
+Train integer transformers in Rust, then check whether they generalize
+to unfamiliar inputs. NSRL targets deterministic CPU and WebAssembly
+execution. The [next-token benchmark](docs/integer-transformer-proof-v1.md)
+defines the baselines a candidate must beat.
+
+## Replay a routing decision
+
+Can a model select the right operation when a request uses unfamiliar
+phrasing? The [Solomon Q22 evaluation](benchmarks/q22-compositional-solomon-prospective-v1/RESULT.md)
+held out 20 sentence-template families. Three training seeds scored 42.5%,
+43.0% and 53.3% exact accuracy. The [preregistered threshold](benchmarks/q22-compositional-solomon-prospective-v1/contract.json)
+required at least 90% for every seed. One seed missed every addition case.
+The candidate failed.
+
+Run the [evidence checker](scripts/check-q22-compositional-solomon-evidence.mjs)
+from the repository root to verify the frozen models, individual scores
+and cross-seed agreement without retraining.
+
+```sh
+node scripts/check-q22-compositional-solomon-evidence.mjs
+```
+
+## Research scope
 
 Solomon multimodal generation and literary expert routing are experiment suites
 that exercise the shared substrate. Their results inform candidate design, but
